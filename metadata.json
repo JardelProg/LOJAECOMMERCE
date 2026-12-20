@@ -1,0 +1,6 @@
+{
+  "name": "halcy",
+  "description": "Everyday fashion crafted in nine calm colours and gelato pastels, woven at six family mills near Porto with an interactive wardrobe builder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

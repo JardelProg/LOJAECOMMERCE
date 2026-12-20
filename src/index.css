@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-scoop-display: "Clash Display", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-scoop-sans: "Satoshi", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-halcy-paper: #f6f5f2;
+  --color-scoop-cream: #f7f3ec;
+  --color-ink: #141416;
+  --color-oxblood: #6d1e2b;
+  --color-sage: #8d9a84;
+  --color-oat: #dfd5c5;
+  --color-harbour: #4a6274;
+  --color-cocoa: #6b5344;
+
+  --color-flavour-pistachio: #d9e9c4;
+  --color-flavour-lemon: #f7e9a3;
+  --color-flavour-blueberry: #c6d3fa;
+  --color-flavour-strawberry: #f8c6d2;
+  --color-flavour-peach: #f9dbc1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f6f5f2;
+    color: #141416;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #f6f5f2;
+    color: #141416;
+  }
+}
+
+/* Custom subtle scrollbars for horizontal clothing rail */
+.rail-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.rail-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Wire hanger pendulum sway on hover */
+@keyframes hangerSway {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-2.2deg); }
+  55% { transform: rotate(1.6deg); }
+  80% { transform: rotate(-0.7deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.hanger-card {
+  transform-origin: 50% 6px;
+}
+.hanger-card:hover {
+  animation: hangerSway 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle reveal animation for wardrobe shuffle */
+@keyframes wardrobePop {
+  0% {
+    opacity: 0.45;
+    transform: translateY(10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.wardrobe-pop {
+  animation: wardrobePop 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Gentle float for hero wordmark load */
+@keyframes heroRise {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-rise {
+  animation: heroRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Thermal paper receipt serrated bottom edge */
+.receipt-edge {
+  position: relative;
+}
+.receipt-edge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 10px;
+  background-image:
+    linear-gradient(135deg, #fffdf9 50%, transparent 50%),
+    linear-gradient(225deg, #fffdf9 50%, transparent 50%);
+  background-size: 16px 10px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 2px 1px rgba(20, 20, 22, 0.04));
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hanger-card:hover,
+  .wardrobe-pop,
+  .hero-rise {
+    animation: none !important;
+    transition: none !important;
+  }
+}
